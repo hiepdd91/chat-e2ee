@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --void:       #07090D;
+  --surface0:   #0C1018;
+  --surface1:   #111720;
+  --surface2:   #182030;
+  --surface3:   #1E2A3A;
+  --cipher:     #00C9A7;
+  --cipher-dim: #008F77;
+  --cipher-glow: rgba(0,201,167,0.12);
+  --border:     rgba(255,255,255,0.07);
+  --border-accent: rgba(0,201,167,0.25);
+  --text-primary: #E2EAF4;
+  --text-secondary: #7A90A8;
+  --text-muted:   #3A5068;
+}
+
+body {
+  background: var(--void);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,201,167,0.2); border-radius: 99px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,201,167,0.3); }
+  50%       { box-shadow: 0 0 0 6px rgba(0,201,167,0); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; } 50% { opacity: 0; }
+}
+
+.fade-up { animation: fadeUp 0.4s ease forwards; }
+.cipher-glow { box-shadow: 0 0 24px rgba(0,201,167,0.15); }

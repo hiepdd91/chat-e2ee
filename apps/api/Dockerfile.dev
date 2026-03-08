@@ -1,0 +1,23 @@
+# ── Development Dockerfile ──────────────────────────────────
+# Hot-reload với ts-node / nest start --watch
+FROM node:20-alpine
+
+# Cài build tools cho native packages (bcrypt, etc.)
+RUN apk add --no-cache python3 make g++
+
+WORKDIR /app
+
+# Copy package files trước để tận dụng Docker layer cache
+COPY package*.json ./
+
+# Install tất cả deps (bao gồm devDependencies)
+# npm install thay vì npm ci vì chưa có package-lock.json
+RUN npm install
+
+# Copy source (volume mount sẽ override khi dev)
+COPY . .
+
+EXPOSE 3000
+
+# ts-node-dev: hot-reload không cần rebuild
+CMD ["npm", "run", "start:dev"]
